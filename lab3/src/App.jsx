@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { useState } from 'react'
 import './App.css'
 
@@ -26,12 +27,8 @@ function App() {
     setLoading(true)
     setError('')
     try{
-      const response=await fetch('https://jsonplaceholder.typicode.com/posts')
-      if(!response.ok){
-        throw new Error('Ошибка при загрузке публикаций')
-      }
-      const data=await response.json()
-      setPosts(data)
+      const response=await axios.get('https://jsonplaceholder.typicode.com/posts')
+      setPosts(response.data)
     } catch {
       setError("Не удалось загрузить публикации. Попробуйте еще раз.")
     } finally {
