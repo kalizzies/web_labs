@@ -37,12 +37,10 @@ function openArticle(article: Article) {
   selectedPost.value = null
 }
 
-
 function openPost(post: Post) {
   selectedPost.value = post
   selectedArticle.value = null
 }
-
 
 async function loadPosts() {
   loading.value = true
@@ -103,14 +101,18 @@ async function loadPosts() {
       </p>
 
       <template v-if="!selectedArticle">
-        <article v-for="article in articles" :key="article.id">
-          <h3>{{ article.title }}</h3>
-          <p>{{ article.content }}</p>
+        <ul>
+          <li v-for="article in articles" :key="article.id">
+            <article>
+              <h3>{{ article.title }}</h3>
+              <p>{{ article.content }}</p>
 
-          <button @click="openArticle(article)">
-            Подробнее
-          </button>
-        </article>
+              <button @click="openArticle(article)">
+                Подробнее
+              </button>
+            </article>
+          </li>
+        </ul>
       </template>
 
       <article v-else>
@@ -135,14 +137,18 @@ async function loadPosts() {
       </p>
 
       <template v-if="!selectedPost">
-        <article v-for="post in posts" :key="post.id">
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.body }}</p>
+        <ul>
+          <li v-for="post in posts" :key="post.id">
+            <article>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.body }}</p>
 
-          <button @click="openPost(post)">
-            Подробнее
-          </button>
-        </article>
+              <button @click="openPost(post)">
+                Подробнее
+              </button>
+            </article>
+          </li>
+        </ul>
       </template>
 
       <article v-else>
